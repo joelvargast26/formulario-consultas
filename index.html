@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diagnóstico Situacional - Telesalud ESSALUD</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="navbar-container">
+            <div class="navbar-brand">
+                <h1>ESSALUD</h1>
+                <span class="navbar-subtitle">Telesalud</span>
+            </div>
+            <div class="navbar-breadcrumb" id="breadcrumb">
+                <span class="breadcrumb-item active" data-level="region">Región</span>
+                <span class="breadcrumb-separator">›</span>
+                <span class="breadcrumb-item" data-level="ipress">IPRESS</span>
+                <span class="breadcrumb-separator">›</span>
+                <span class="breadcrumb-item" data-level="consultorio">Consultorio</span>
+                <span class="breadcrumb-separator">›</span>
+                <span class="breadcrumb-item" data-level="personal">Personal</span>
+                <span class="breadcrumb-separator">›</span>
+                <span class="breadcrumb-item" data-level="responsable">Responsable</span>
+                <span class="breadcrumb-separator">›</span>
+                <span class="breadcrumb-item" data-level="cenate">CENATE</span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Contenedor principal -->
+    <main class="main-container">
+        <!-- Pantalla 1: Selección de Región -->
+        <section id="region-screen" class="screen active">
+            <div class="screen-header">
+                <h2>Seleccione una Región</h2>
+                <p class="screen-subtitle">Explore los consultorios disponibles por región</p>
+            </div>
+            
+            <div class="search-container">
+                <input type="text" 
+                       id="region-search" 
+                       class="search-input" 
+                       placeholder="Buscar región...">
+                <span class="search-icon">🔍</span>
+            </div>
+
+            <div class="cards-grid" id="regions-grid">
+                <!-- Las regiones se cargarán dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Pantalla 2: Selección de IPRESS -->
+        <section id="ipress-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-button" onclick="app.navigateTo('region')">
+                    ← Volver
+                </button>
+                <h2 id="ipress-title">IPRESS en: <span id="selected-region-name"></span></h2>
+            </div>
+
+            <div class="filters-container">
+                <div class="search-container">
+                    <input type="text" 
+                           id="ipress-search" 
+                           class="search-input" 
+                           placeholder="Buscar IPRESS por nombre...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="filter-group">
+                    <select id="ipress-province-filter" class="filter-select">
+                        <option value="">Todas las provincias</option>
+                    </select>
+                    <select id="ipress-type-filter" class="filter-select">
+                        <option value="">Todos los tipos</option>
+                        <option value="I-4">I-4</option>
+                        <option value="II-2">II-2</option>
+                        <option value="II-1">II-1</option>
+                        <option value="III-1">III-1</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="ipress-grid">
+                <!-- Las IPRESS se cargarán dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Pantalla 3: Lista de Consultorios -->
+        <section id="consultorios-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-button" onclick="app.navigateTo('ipress')">
+                    ← Volver
+                </button>
+                <h2>Consultorios – <span id="selected-ipress-name"></span></h2>
+            </div>
+
+            <div class="filters-container">
+                <div class="search-container">
+                    <input type="text" 
+                           id="consultorio-search" 
+                           class="search-input" 
+                           placeholder="Buscar consultorio...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="filter-group">
+                    <select id="consultorio-type-filter" class="filter-select">
+                        <option value="">Todos los tipos</option>
+                        <option value="Medicina">Medicina</option>
+                        <option value="Odontología">Odontología</option>
+                        <option value="Psicología">Psicología</option>
+                        <option value="Enfermería">Enfermería</option>
+                    </select>
+                    <select id="consultorio-status-filter" class="filter-select">
+                        <option value="">Todos los estados</option>
+                        <option value="operativo">Operativo</option>
+                        <option value="inactivo">Inactivo</option>
+                    </select>
+                    <select id="consultorio-sort" class="filter-select">
+                        <option value="name-asc">Ordenar: A-Z</option>
+                        <option value="name-desc">Ordenar: Z-A</option>
+                        <option value="staff-desc">Más personal</option>
+                        <option value="staff-asc">Menos personal</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="cards-grid" id="consultorios-grid">
+                <!-- Los consultorios se cargarán dinámicamente -->
+            </div>
+        </section>
+
+        <!-- Pantalla 4: Personal Asignado -->
+        <section id="personal-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-button" onclick="app.navigateTo('consultorios')">
+                    ← Volver a Consultorios
+                </button>
+                <h2 id="consultorio-detail-name"></h2>
+                <p class="screen-subtitle" id="consultorio-detail-type"></p>
+            </div>
+
+            <div class="filters-container">
+                <div class="search-container">
+                    <input type="text" 
+                           id="personal-search" 
+                           class="search-input" 
+                           placeholder="Buscar personal por nombre...">
+                    <span class="search-icon">🔍</span>
+                </div>
+                <div class="filter-group">
+                    <select id="personal-cargo-filter" class="filter-select">
+                        <option value="">Todos los cargos</option>
+                        <option value="Médico">Médico</option>
+                        <option value="Enfermero">Enfermero</option>
+                        <option value="Tecnólogo">Tecnólogo</option>
+                        <option value="Odontólogo">Odontólogo</option>
+                        <option value="Psicólogo">Psicólogo</option>
+                    </select>
+                    <select id="personal-status-filter" class="filter-select">
+                        <option value="">Todos los estados</option>
+                        <option value="activo">Activo</option>
+                        <option value="licencia">Licencia</option>
+                        <option value="rotación">Rotación</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="personal-grid" id="personal-grid">
+                <!-- El personal se cargará dinámicamente -->
+            </div>
+
+            <div class="form-actions-container" style="margin-top: 2rem;">
+                <button class="btn-primary" onclick="app.navigateTo('responsable')">
+                    📝 Registrar Responsable del Centro
+                </button>
+                <button class="btn-secondary" onclick="app.navigateTo('cenate')">
+                    🏥 Información CENATE
+                </button>
+            </div>
+        </section>
+
+        <!-- Pantalla 5: Formulario Responsable del Centro -->
+        <section id="responsable-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-button" onclick="app.navigateTo('personal')">
+                    ← Volver
+                </button>
+                <h2>Responsable del Centro de Teleconsulta</h2>
+                <p class="screen-subtitle">Complete la información del responsable del centro</p>
+            </div>
+
+            <form id="responsable-form" class="form-container" onsubmit="app.saveResponsable(event)">
+                <div class="form-section">
+                    <h3 class="form-section-title">Información del Responsable</h3>
+                    
+                    <div class="form-group">
+                        <label for="responsable-nombre" class="form-label">
+                            Nombre Completo <span class="required">*</span>
+                        </label>
+                        <input type="text" 
+                               id="responsable-nombre" 
+                               class="form-input" 
+                               placeholder="Ingrese el nombre completo"
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsable-cargo" class="form-label">
+                            Cargo <span class="required">*</span>
+                        </label>
+                        <input type="text" 
+                               id="responsable-cargo" 
+                               class="form-input" 
+                               placeholder="Ej: Director, Coordinador, etc."
+                               required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsable-dni" class="form-label">
+                            DNI <span class="required">*</span>
+                        </label>
+                        <input type="text" 
+                               id="responsable-dni" 
+                               class="form-input" 
+                               placeholder="Ingrese el DNI"
+                               pattern="[0-9]{8}"
+                               maxlength="8"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Contacto del Responsable</h3>
+                    <p class="form-help-text">
+                        Esta información será utilizada para teleconsulta. El número de celular y email deben ser los mismos.
+                    </p>
+                    
+                    <div class="form-group">
+                        <label for="responsable-celular" class="form-label">
+                            Número de Celular <span class="required">*</span>
+                        </label>
+                        <input type="tel" 
+                               id="responsable-celular" 
+                               class="form-input" 
+                               placeholder="Ej: 987654321"
+                               pattern="[0-9]{9}"
+                               maxlength="9"
+                               required>
+                        <small class="form-help">Número de celular para teleconsulta</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsable-email" class="form-label">
+                            Correo Electrónico <span class="required">*</span>
+                        </label>
+                        <input type="email" 
+                               id="responsable-email" 
+                               class="form-input" 
+                               placeholder="ejemplo@essalud.gob.pe"
+                               required>
+                        <small class="form-help">Email para teleconsulta</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsable-email-confirm" class="form-label">
+                            Confirmar Correo Electrónico <span class="required">*</span>
+                        </label>
+                        <input type="email" 
+                               id="responsable-email-confirm" 
+                               class="form-input" 
+                               placeholder="Confirme el correo electrónico"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Información del Centro</h3>
+                    
+                    <div class="form-group">
+                        <label for="responsable-centro" class="form-label">
+                            Nombre del Centro <span class="required">*</span>
+                        </label>
+                        <input type="text" 
+                               id="responsable-centro" 
+                               class="form-input" 
+                               placeholder="Nombre del centro de teleconsulta"
+                               readonly>
+                        <small class="form-help">Se completa automáticamente según el consultorio seleccionado</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="responsable-ipress" class="form-label">
+                            IPRESS
+                        </label>
+                        <input type="text" 
+                               id="responsable-ipress" 
+                               class="form-input" 
+                               readonly>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="app.navigateTo('personal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        💾 Guardar Información
+                    </button>
+                </div>
+            </form>
+        </section>
+
+        <!-- Pantalla 6: Formulario CENATE -->
+        <section id="cenate-screen" class="screen">
+            <div class="screen-header">
+                <button class="back-button" onclick="app.navigateTo('personal')">
+                    ← Volver
+                </button>
+                <h2>Información de Equipos y Centros CENATE</h2>
+                <p class="screen-subtitle">Registre los equipos y centros de teleconsulta trabajando con CENATE</p>
+            </div>
+
+            <form id="cenate-form" class="form-container" onsubmit="app.saveCENATE(event)">
+                <div class="form-section">
+                    <h3 class="form-section-title">Equipos de Teleconsulta</h3>
+                    <p class="form-help-text">
+                        Ingrese la información de los equipos disponibles para teleconsulta
+                    </p>
+
+                    <div id="equipos-container">
+                        <!-- Los equipos se agregarán dinámicamente -->
+                    </div>
+
+                    <button type="button" class="btn-add" onclick="app.addEquipo()">
+                        ➕ Agregar Equipo
+                    </button>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Centros de Teleconsulta CENATE</h3>
+                    <p class="form-help-text">
+                        Indique cuántos centros de teleconsulta están disponibles trabajando con CENATE
+                    </p>
+
+                    <div class="form-group">
+                        <label for="cenate-cantidad" class="form-label">
+                            Cantidad de Centros Disponibles <span class="required">*</span>
+                        </label>
+                        <input type="number" 
+                               id="cenate-cantidad" 
+                               class="form-input" 
+                               placeholder="0"
+                               min="0"
+                               required>
+                        <small class="form-help">Número total de centros de teleconsulta trabajando con CENATE</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cenate-centros-activos" class="form-label">
+                            Centros Activos <span class="required">*</span>
+                        </label>
+                        <input type="number" 
+                               id="cenate-centros-activos" 
+                               class="form-input" 
+                               placeholder="0"
+                               min="0"
+                               required>
+                        <small class="form-help">Número de centros actualmente operativos</small>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cenate-centros-mantenimiento" class="form-label">
+                            Centros en Mantenimiento
+                        </label>
+                        <input type="number" 
+                               id="cenate-centros-mantenimiento" 
+                               class="form-input" 
+                               placeholder="0"
+                               min="0"
+                               value="0">
+                    </div>
+                </div>
+
+                <div class="form-section">
+                    <h3 class="form-section-title">Información Adicional</h3>
+
+                    <div class="form-group">
+                        <label for="cenate-observaciones" class="form-label">
+                            Observaciones
+                        </label>
+                        <textarea id="cenate-observaciones" 
+                                  class="form-textarea" 
+                                  rows="4"
+                                  placeholder="Ingrese observaciones adicionales sobre los equipos y centros CENATE..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="cenate-fecha-actualizacion" class="form-label">
+                            Fecha de Actualización
+                        </label>
+                        <input type="date" 
+                               id="cenate-fecha-actualizacion" 
+                               class="form-input"
+                               required>
+                    </div>
+                </div>
+
+                <div class="form-actions">
+                    <button type="button" class="btn-secondary" onclick="app.navigateTo('personal')">
+                        Cancelar
+                    </button>
+                    <button type="submit" class="btn-primary">
+                        💾 Guardar Información CENATE
+                    </button>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <!-- Loading overlay -->
+    <div id="loading-overlay" class="loading-overlay hidden">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
+
